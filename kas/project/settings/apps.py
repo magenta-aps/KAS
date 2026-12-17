@@ -1,5 +1,5 @@
-
 from project.settings.base import TESTING
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
