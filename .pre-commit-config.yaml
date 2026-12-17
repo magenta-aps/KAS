@@ -3,17 +3,21 @@ repos:
     rev: 7.1.0
     hooks:
       - id: flake8
-        args: ["--extend-ignore=E226,E203"]
+        args:
+          - "--max-line-length=88"
+          - "--exclude=**/migrations/*.py"
+          - "--extend-ignore=E226,E203"
 
   - repo: https://github.com/psf/black
     rev: 24.4.1
     hooks:
       - id: black
+        exclude: '(^env/|^venv/|migrations/)'
 
   - repo: https://github.com/pycqa/isort
     rev: 5.13.2
     hooks:
       - id: isort
         name: isort (python)
-        exclude: migrations
+        exclude: '(^env/|^venv/|migrations/)'
         args: ["--profile", "black"]
