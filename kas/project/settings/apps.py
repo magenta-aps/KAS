@@ -1,3 +1,5 @@
+
+from project.settings.base import TESTING
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -18,3 +20,9 @@ INSTALLED_APPS = [
     "django_extensions",
     "metrics",
 ]
+
+if not TESTING:
+    INSTALLED_APPS = [
+        *INSTALLED_APPS,
+        "debug_toolbar",
+    ]
