@@ -60,13 +60,13 @@
       <tbody>
       {% for person_tax_year in personstaxyears %}
         {% with person_tax_year.person as person %}
-        {% url 'kas:person_in_year' person_tax_year.year person.pk as person_url %}
+        {% url 'kas:person_in_year' person_tax_year.year_int person.pk as person_url %}
         <tr>
           <td><a href="{{ person_url }}">{{ person.cpr }}</a></td>
           <td><a href="{{ person_url }}">{{ person.name }}</a></td>
           <td>{{ person.full_address|default_if_none:'' }}</td>
           <td>{{ person.municipality_name|default_if_none:'' }}</td>
-          <td>{{ person_tax_year.policytaxyear_set.count|default:0 }}</td>
+          <td>{{person_tax_year.policy_count}}</td>
           <td>{{ person_tax_year.next_processing_date|date:'SHORT_DATE_FORMAT'|default_if_none:'' }}</td>
         </tr>
         {% endwith %}
