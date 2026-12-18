@@ -211,7 +211,7 @@ class PersonTaxYearListView(
     default_order_by = "person__cpr"
 
     def get_form(self):
-        years = [tax_year.year for tax_year in TaxYear.objects.order_by("year")]
+        years = TaxYear.objects.order_by("year").values_list("year", flat=True)
         current_year = timezone.now().year
         if current_year not in years:
             current_year = max([y for y in years if y < current_year])
@@ -235,9 +235,11 @@ class PersonTaxYearListView(
                 order_by = F(order_by[1:]).desc(nulls_last=True)
             else:
                 order_by = F(order_by).asc(nulls_last=True)
-
-        return self.filter_queryset(super().get_queryset()).order_by(
-            order_by, "person__name"
+        return (
+            self.filter_queryset(super().get_queryset())
+            .annotate(policy_count=Count("policytaxyear"), year_int=F("tax_year__year"))
+            .select_related("person")
+            .order_by(order_by, "person__name")
         )
 
     def filter_queryset(self, qs):
@@ -542,7 +544,7 @@ class PersonTaxYearDetailView(KasMixin, PermissionRequiredWithMessage, DetailVie
         ).order_by("-created_at")
         context["person_tax_years"] = PersonTaxYear.objects.filter(
             person=self.object.person
-        )
+        ).select_related("tax_year")
         context["representing"] = RepresentationToken.objects.filter(
             user=self.request.user, consumed=True
         ).first()
